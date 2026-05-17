@@ -1,0 +1,72 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/bootstrap.php';
+
+$totalUsers = (int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+if ($totalUsers > 0) {
+    flash('error', 'La configuracion inicial ya existe. Inicia sesion.');
+    redirect('login.php');
+}
+
+$error = null;
+
+if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    require_csrf();
+    $name = trim((string) ($_POST['name'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $password = (string) ($_POST['password'] ?? '');
+    $password2 = (string) ($_POST['password_confirm'] ?? '');
+
+    if ($name === '' || $email === '' || $password === '') {
+        $error = 'Completa todos los campos.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = 'Email invalido.';
+    } elseif (strlen($password) < 12) {
+        $error = 'La clave debe tener al menos 12 caracteres.';
+    } elseif ($password !== $password2) {
+        $error = 'Las claves no coinciden.';
+    } else {
+        $repo = new UserRepository();
+        $repo->create($name, $email, $password, Role::ADMIN);
+        flash('success', 'Usuario administrador creado. Ya puedes iniciar sesion.');
+        redirect('login.php');
+    }
+}
+
+$pageTitle = 'Setup inicial';
+$user = null;
+require __DIR__ . '/partials/header.php';
+?>
+<section class="login-wrap">
+    <article class="card login-card">
+        <h1 class="section-title">Configuracion inicial</h1>
+        <p class="muted">Crea el usuario administrador principal.</p>
+        <?php if ($error !== null): ?>
+            <div class="alert alert-error"><?= e($error) ?></div>
+        <?php endif; ?>
+        <form method="post">
+            <?= csrf_field() ?>
+            <div class="field">
+                <label for="name">Nombre completo</label>
+                <input id="name" name="name" required>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Clave (minimo 12)</label>
+                <input id="password" type="password" name="password" minlength="12" required>
+            </div>
+            <div class="field">
+                <label for="password_confirm">Repetir clave</label>
+                <input id="password_confirm" type="password" name="password_confirm" minlength="12" required>
+            </div>
+            <div class="toolbar">
+                <button class="btn btn-primary" type="submit">Crear administrador</button>
+            </div>
+        </form>
+    </article>
+</section>
+<?php require __DIR__ . '/partials/footer.php'; ?>
