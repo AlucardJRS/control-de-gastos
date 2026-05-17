@@ -52,31 +52,46 @@ require __DIR__ . '/partials/header.php';
 <?php endif; ?>
 
 <section class="login-wrap">
-    <article class="card login-card">
-        <h1 class="section-title">Cambio obligatorio de contrasena</h1>
-        <p class="muted">
-            Este usuario tiene una clave temporal. Debes crear una nueva clave antes de continuar.
-        </p>
-        <p class="muted"><strong>Politica:</strong> <?= e(password_policy_requirements_text()) ?></p>
-        <form method="post" autocomplete="off">
-            <?= csrf_field() ?>
-            <div class="field">
-                <label for="current_password">Contrasena temporal actual</label>
-                <input id="current_password" name="current_password" type="password" minlength="12" required>
-            </div>
-            <div class="field">
-                <label for="new_password">Nueva contrasena</label>
-                <input id="new_password" name="new_password" type="password" minlength="12" required>
-            </div>
-            <div class="field">
-                <label for="new_password_confirm">Repetir nueva contrasena</label>
-                <input id="new_password_confirm" name="new_password_confirm" type="password" minlength="12" required>
-            </div>
-            <div class="toolbar">
-                <button class="btn btn-primary" type="submit">Actualizar contrasena</button>
-                <a class="btn btn-ghost" href="<?= e(url('logout.php')) ?>">Salir</a>
-            </div>
-        </form>
-    </article>
+    <div class="auth-layout">
+        <aside class="auth-aside">
+            <span class="auth-chip">Seguridad activa</span>
+            <h2>Protege tu cuenta desde el primer minuto</h2>
+            <p>
+                Estas iniciando con clave temporal. Define una contrasena robusta para desbloquear todas las secciones del sistema.
+            </p>
+            <ul class="auth-points">
+                <li>Longitud minima de 12 caracteres.</li>
+                <li>Mezcla letras, numeros y simbolos.</li>
+                <li>Evita claves reutilizadas en otros servicios.</li>
+            </ul>
+        </aside>
+
+        <article class="card login-card auth-panel">
+            <h1 class="section-title">Cambio obligatorio de contrasena</h1>
+            <p class="muted">
+                Este usuario tiene una clave temporal. Debes crear una nueva clave antes de continuar.
+            </p>
+            <p class="muted"><strong>Politica:</strong> <?= e(password_policy_requirements_text()) ?></p>
+            <form method="post" autocomplete="off">
+                <?= csrf_field() ?>
+                <div class="field">
+                    <label for="current_password">Contrasena temporal actual</label>
+                    <input id="current_password" name="current_password" type="password" minlength="12" required>
+                </div>
+                <div class="field">
+                    <label for="new_password">Nueva contrasena</label>
+                    <input id="new_password" name="new_password" type="password" minlength="12" required>
+                </div>
+                <div class="field">
+                    <label for="new_password_confirm">Repetir nueva contrasena</label>
+                    <input id="new_password_confirm" name="new_password_confirm" type="password" minlength="12" required>
+                </div>
+                <div class="toolbar">
+                    <button class="btn btn-primary" type="submit">Actualizar contrasena</button>
+                    <a class="btn btn-ghost" href="<?= e(url('logout.php')) ?>">Salir</a>
+                </div>
+            </form>
+        </article>
+    </div>
 </section>
 <?php require __DIR__ . '/partials/footer.php'; ?>

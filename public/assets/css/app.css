@@ -1,60 +1,66 @@
-/* Design tokens: central visual palette and spacing/shadow primitives. */
+/* Visual system */
 :root {
-    --bg: #f5f7f4;
-    --panel: #ffffff;
-    --panel-alt: #eef3ef;
-    --text: #122521;
-    --muted: #4a5a56;
+    --bg: #eef4f6;
+    --ink: #102327;
+    --muted: #5b6f73;
+    --panel: rgba(255, 255, 255, 0.92);
+    --panel-solid: #ffffff;
+    --line: #cedde0;
     --primary: #0f766e;
-    --primary-soft: #c8ece8;
-    --danger: #b91c1c;
+    --primary-2: #14b8a6;
+    --primary-soft: #e2f7f4;
+    --danger: #b42323;
     --success: #166534;
     --warning: #a16207;
-    --border: #d5dfda;
-    --shadow: 0 12px 40px rgba(18, 37, 33, 0.08);
-    --radius: 16px;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-lg: 0 24px 60px rgba(15, 43, 48, 0.13);
+    --shadow-md: 0 14px 36px rgba(15, 43, 48, 0.09);
 }
 
-/* Baseline reset for predictable sizing. */
 * {
     box-sizing: border-box;
 }
 
-/* Global page canvas and ambient gradients. */
+html,
 body {
     margin: 0;
-    font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
-    color: var(--text);
-    background: radial-gradient(circle at top left, #e8f7f1 0, transparent 35%),
-                radial-gradient(circle at bottom right, #ffeede 0, transparent 32%),
-                var(--bg);
-    min-height: 100vh;
+    min-height: 100%;
 }
 
-/* Decorative background blobs to avoid a flat visual background. */
+body {
+    font-family: "Avenir Next", "Century Gothic", "Trebuchet MS", "Gill Sans", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(20, 184, 166, 0.22), transparent 38%),
+        radial-gradient(circle at 94% 4%, rgba(251, 146, 60, 0.20), transparent 34%),
+        radial-gradient(circle at 84% 92%, rgba(14, 116, 144, 0.15), transparent 32%),
+        linear-gradient(180deg, #f6fbfc 0%, #edf3f5 100%);
+}
+
 .bg-glow {
     position: fixed;
-    width: 360px;
-    height: 360px;
-    border-radius: 50%;
-    filter: blur(50px);
-    opacity: 0.18;
+    width: 410px;
+    height: 410px;
+    border-radius: 999px;
+    filter: blur(58px);
+    opacity: 0.22;
     z-index: -1;
+    pointer-events: none;
 }
 
 .bg-glow-left {
-    background: #34d399;
-    top: -100px;
-    left: -60px;
+    background: linear-gradient(120deg, #34d399, #2dd4bf);
+    top: -140px;
+    left: -120px;
 }
 
 .bg-glow-right {
-    background: #fb923c;
-    bottom: -120px;
-    right: -80px;
+    background: linear-gradient(120deg, #fdba74, #fb923c);
+    bottom: -160px;
+    right: -110px;
 }
 
-/* Global link behavior. */
 a {
     color: var(--primary);
     text-decoration: none;
@@ -64,98 +70,104 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Sticky top navigation used across authenticated pages. */
+/* Top navigation */
 .topbar {
     position: sticky;
     top: 0;
-    z-index: 20;
-    backdrop-filter: blur(8px);
-    background: rgba(255, 255, 255, 0.86);
-    border-bottom: 1px solid var(--border);
+    z-index: 30;
+    padding: 0.78rem 1.2rem;
     display: grid;
     grid-template-columns: auto 1fr auto;
-    align-items: center;
     gap: 1rem;
-    padding: 0.8rem 1.2rem;
+    align-items: center;
+    backdrop-filter: blur(12px) saturate(130%);
+    background: rgba(255, 255, 255, 0.72);
+    border-bottom: 1px solid rgba(198, 215, 220, 0.85);
 }
 
-/* Brand lockup: icon + product name. */
 .brand {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    color: var(--text);
-    font-weight: 700;
-    text-decoration: none;
+    gap: 0.72rem;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: 0.01em;
 }
 
 .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     display: grid;
     place-content: center;
-    background: linear-gradient(135deg, #0f766e, #0ea5a8);
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
     color: #fff;
-    font-size: 0.9rem;
-    letter-spacing: 0.06em;
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.36);
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
 }
 
 .brand-text {
     font-size: 1rem;
+    text-decoration: none;
 }
 
-/* Horizontal nav that collapses into toggle on mobile. */
 .nav-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.42rem;
 }
 
 .nav-links a {
-    padding: 0.5rem 0.7rem;
+    padding: 0.48rem 0.74rem;
     border-radius: 10px;
     color: var(--muted);
-    font-weight: 600;
+    font-size: 0.92rem;
+    font-weight: 700;
 }
 
 .nav-links a.is-active,
 .nav-links a:hover {
-    color: var(--text);
-    background: var(--primary-soft);
+    background: linear-gradient(140deg, #d6f5f0, #c5ece7);
+    color: #0f4d47;
     text-decoration: none;
 }
 
-/* Mobile-only menu trigger. */
 .nav-toggle {
     display: none;
     justify-self: end;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     background: #fff;
     border-radius: 10px;
-    padding: 0.45rem 0.7rem;
-    font-weight: 600;
+    padding: 0.45rem 0.78rem;
+    font-weight: 700;
+    color: #21454a;
 }
 
 .user-badge {
     display: flex;
     flex-direction: column;
     align-items: end;
-    line-height: 1.2;
+    line-height: 1.22;
+}
+
+.user-badge strong {
+    font-size: 0.93rem;
 }
 
 .user-badge small {
     color: var(--muted);
+    font-size: 0.77rem;
 }
 
-/* Main content wrapper with subtle entrance animation. */
+/* Main layout */
 .container {
-    width: min(1180px, 94vw);
-    margin: 1.2rem auto 1.6rem;
-    animation: rise 0.25s ease-out;
+    width: min(1220px, 94vw);
+    margin: 1.25rem auto 1.7rem;
+    animation: float-in 0.35s ease-out;
 }
 
-@keyframes rise {
+@keyframes float-in {
     from {
         opacity: 0;
         transform: translateY(8px);
@@ -166,25 +178,43 @@ a:hover {
     }
 }
 
-/* Reusable surface component for modules/cards. */
 .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.88));
+    border: 1px solid rgba(199, 216, 220, 0.9);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 1rem;
+    box-shadow: var(--shadow-md);
+    padding: 1.1rem 1.05rem;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card + .card {
     margin-top: 1rem;
 }
 
-.section-title {
-    margin: 0 0 1rem;
-    font-size: 1.05rem;
+.card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Utility grids for responsive section composition. */
+.section-title {
+    margin: 0 0 0.78rem;
+    font-size: 1.16rem;
+    letter-spacing: 0.01em;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
 .grid {
     display: grid;
     gap: 1rem;
@@ -198,23 +228,27 @@ a:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* KPI cards for financial summaries. */
+/* KPI blocks */
 .kpi {
-    padding: 1rem;
+    padding: 1rem 1rem 0.95rem;
     border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--panel-alt);
+    border: 1px solid rgba(199, 216, 220, 0.95);
+    background: linear-gradient(145deg, #f9fefe, #edf5f7);
 }
 
 .kpi label {
     display: block;
-    color: var(--muted);
-    font-size: 0.86rem;
-    margin-bottom: 0.25rem;
+    color: #4a666b;
+    font-size: 0.82rem;
+    margin-bottom: 0.33rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
 }
 
 .kpi strong {
-    font-size: 1.25rem;
+    font-size: 1.33rem;
+    letter-spacing: 0.01em;
 }
 
 .kpi.positive strong {
@@ -225,36 +259,37 @@ a:hover {
     color: var(--danger);
 }
 
-/* Shared inline form layout for filters and quick actions. */
+/* Forms and controls */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.62rem;
     margin-bottom: 1rem;
 }
 
 form.inline {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.58rem;
     align-items: end;
 }
 
-/* Field group used by forms and admin controls. */
 .field {
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
-    min-width: 160px;
+    gap: 0.32rem;
+    min-width: 170px;
 }
 
 .field label {
-    font-size: 0.86rem;
-    color: var(--muted);
+    font-size: 0.81rem;
+    color: #4d666b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
 }
 
-/* Normalize native controls to align with app typography. */
 input,
 select,
 textarea,
@@ -266,34 +301,59 @@ input,
 select,
 textarea {
     width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.6rem 0.65rem;
-    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 0.64rem 0.68rem;
+    background: #fcfeff;
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8ca0a6;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid rgba(20, 184, 166, 0.32);
+    border-color: #88d9cf;
 }
 
 textarea {
-    min-height: 84px;
+    min-height: 90px;
     resize: vertical;
 }
 
-/* Button variants for action hierarchy and severity. */
+/* Buttons */
 .btn {
-    border: none;
-    border-radius: 10px;
-    padding: 0.62rem 0.85rem;
-    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 0.62rem 0.9rem;
+    font-weight: 800;
+    font-size: 0.92rem;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #0f766e, #0ea5a8);
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
     color: #fff;
+    box-shadow: 0 10px 20px rgba(20, 146, 138, 0.3);
 }
 
 .btn-primary:hover {
@@ -302,33 +362,36 @@ textarea {
 }
 
 .btn-secondary {
-    background: #e4ece8;
-    color: var(--text);
+    background: linear-gradient(145deg, #ecf4f5, #e4eff1);
+    color: #28454a;
+    border-color: #d4e2e6;
 }
 
 .btn-danger {
-    background: #fee2e2;
+    background: linear-gradient(145deg, #fee2e2, #fecaca);
     color: #7f1d1d;
+    border-color: #fca5a5;
 }
 
 .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: #fff;
+    color: #2a4b50;
+    border-color: #cfe0e4;
 }
 
-/* Flash messages for user feedback after actions. */
+/* Alerts */
 .alert {
     border-radius: 12px;
-    padding: 0.7rem 0.8rem;
-    margin-bottom: 0.8rem;
-    font-weight: 600;
+    padding: 0.72rem 0.85rem;
+    margin-bottom: 0.9rem;
+    font-weight: 700;
+    font-size: 0.92rem;
 }
 
 .alert-success {
     background: #dcfce7;
     color: #14532d;
-    border: 1px solid #bbf7d0;
+    border: 1px solid #86efac;
 }
 
 .alert-error {
@@ -337,48 +400,57 @@ textarea {
     border: 1px solid #fecaca;
 }
 
-/* Table system used in movements, users, stats and budgets. */
+/* Data tables */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
+    border: 1px solid #d6e4e8;
+    background: var(--panel-solid);
 }
 
 th,
 td {
     text-align: left;
-    padding: 0.62rem;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.93rem;
+    padding: 0.67rem 0.64rem;
+    border-bottom: 1px solid #deeaed;
+    font-size: 0.91rem;
+    vertical-align: top;
 }
 
-/* Keep table headers visible while scrolling long datasets. */
 thead th {
-    background: #edf3ef;
-    color: #314641;
     position: sticky;
     top: 0;
+    background: linear-gradient(180deg, #f2f8f9, #e8f1f3);
+    color: #2f4f55;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tbody tr:nth-child(2n) {
+    background: #fbfdfe;
 }
 
 tbody tr:hover {
-    background: #f7fbf9;
+    background: #f2faf8;
 }
 
-/* Semantic badges for type/state markers. */
 .badge {
     display: inline-flex;
-    padding: 0.22rem 0.45rem;
+    padding: 0.22rem 0.48rem;
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background: #e3f2ef;
-    color: #115e59;
+    font-size: 0.73rem;
+    font-weight: 800;
+    background: #dcf8f3;
+    color: #0f5e56;
 }
 
 .badge.expense {
     background: #fee2e2;
-    color: #991b1b;
+    color: #9a1b1b;
 }
 
 .badge.income {
@@ -386,16 +458,15 @@ tbody tr:hover {
     color: #166534;
 }
 
-/* Horizontal bar visualization for simple distribution stats. */
 .stat-bars {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.78rem;
 }
 
 .bar-row {
     display: grid;
-    grid-template-columns: 130px 1fr auto;
-    gap: 0.55rem;
+    grid-template-columns: 140px 1fr auto;
+    gap: 0.56rem;
     align-items: center;
 }
 
@@ -403,7 +474,7 @@ tbody tr:hover {
     height: 12px;
     border-radius: 999px;
     overflow: hidden;
-    background: #dbe5df;
+    background: #dbe9ed;
 }
 
 .bar-fill {
@@ -415,36 +486,107 @@ tbody tr:hover {
 .footer {
     text-align: center;
     color: var(--muted);
-    font-size: 0.86rem;
-    padding: 1rem;
+    font-size: 0.82rem;
+    padding: 1.2rem 1rem;
 }
 
-/* Generic muted and split helpers reused in many pages. */
-.muted {
-    color: var(--muted);
-}
-
-.split {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.8rem;
-}
-
-/* Dedicated wrapper for login/forced-password pages. */
+/* Auth pages */
 .login-wrap {
-    min-height: 100vh;
+    min-height: calc(100vh - 40px);
     display: grid;
     place-content: center;
-    padding: 1rem;
+    padding: 1.2rem;
 }
 
-.login-card {
-    width: min(450px, 92vw);
+.auth-layout {
+    width: min(1120px, 94vw);
+    display: grid;
+    grid-template-columns: 1fr minmax(360px, 470px);
+    gap: 1rem;
+    align-items: stretch;
 }
 
-/* Tablet breakpoint: nav collapses and cards reduce columns. */
-@media (max-width: 960px) {
+.auth-aside {
+    position: relative;
+    border-radius: 22px;
+    padding: 1.35rem 1.2rem;
+    border: 1px solid rgba(183, 215, 221, 0.9);
+    background:
+        radial-gradient(circle at 84% 12%, rgba(255, 255, 255, 0.34), transparent 32%),
+        linear-gradient(145deg, #0b7b72, #0e9487 56%, #12a797);
+    color: #effffd;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.auth-aside::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    bottom: -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+}
+
+.auth-chip {
+    display: inline-flex;
+    padding: 0.26rem 0.58rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-weight: 800;
+}
+
+.auth-aside h2 {
+    margin: 0.62rem 0 0.6rem;
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+    line-height: 1.1;
+}
+
+.auth-aside p {
+    margin: 0 0 0.9rem;
+    opacity: 0.95;
+    max-width: 40ch;
+}
+
+.auth-points {
+    display: grid;
+    gap: 0.52rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.auth-points li {
+    background: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 12px;
+    padding: 0.5rem 0.62rem;
+    font-size: 0.88rem;
+}
+
+.auth-points li::before {
+    content: ">";
+    margin-right: 0.45rem;
+    font-weight: 900;
+}
+
+.login-card,
+.auth-panel {
+    width: 100%;
+}
+
+.auth-panel {
+    padding: 1.25rem 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
     .grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -460,7 +602,7 @@ tbody tr:hover {
     .nav-links {
         display: none;
         grid-column: 1 / -1;
-        padding-top: 0.5rem;
+        padding-top: 0.42rem;
     }
 
     .nav-links.open {
@@ -470,10 +612,13 @@ tbody tr:hover {
     .user-badge {
         display: none;
     }
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* Phone breakpoint: enforce single-column layout for readability. */
-@media (max-width: 640px) {
+@media (max-width: 680px) {
     .grid-2,
     .grid-3 {
         grid-template-columns: 1fr;
@@ -481,26 +626,31 @@ tbody tr:hover {
 
     .bar-row {
         grid-template-columns: 1fr;
-        gap: 0.25rem;
+        gap: 0.22rem;
     }
 
     .field {
         min-width: 130px;
         width: 100%;
     }
+}
 
-    .toolbar {
-        gap: 0.4rem;
+@media (prefers-reduced-motion: reduce) {
+    .container,
+    .btn,
+    .card {
+        animation: none !important;
+        transition: none !important;
     }
 }
 
-/* Print profile: remove chrome/actions and keep content legible. */
 @media print {
     .topbar,
     .footer,
     .toolbar,
     .btn,
-    .nav-toggle {
+    .nav-toggle,
+    .auth-aside {
         display: none !important;
     }
 
@@ -510,6 +660,6 @@ tbody tr:hover {
 
     .card {
         box-shadow: none;
-        border: 1px solid #bbb;
+        border: 1px solid #c9c9c9;
     }
 }
