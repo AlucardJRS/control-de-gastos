@@ -22,14 +22,24 @@ if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $error = 'Completa todos los campos.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Email invalido.';
-    } elseif (strlen($password) < 12) {
-        $error = 'La clave debe tener al menos 12 caracteres.';
+    } elseif (($policyError = password_policy_validate($password)) !== null) {
+        $error = $policyError;
     } elseif ($password !== $password2) {
         $error = 'Las claves no coinciden.';
     } else {
         $repo = new UserRepository();
-        $repo->create($name, $email, $password, Role::ADMIN);
-        flash('success', 'Usuario administrador creado. Ya puedes iniciar sesion.');
+        $repo->create($name, $email, $password, Role::ADMIN, false);
+
+        $testEmail = 'admin.pruebas@local.test';
+        $testPassword = 'AdminPrueba2026$#';
+        $testName = 'Admin Pruebas';
+        $seed = $repo->ensureTestAdmin($testEmail, $testName, $testPassword);
+        $msg = 'Usuario administrador ROOT creado. Ya puedes iniciar sesion.';
+        if ($seed['created'] === true) {
+            $msg .= ' Usuario de pruebas admin creado: ' . $testEmail . ' / clave temporal: ' . $testPassword;
+            $msg .= ' (debera cambiarla al primer acceso).';
+        }
+        flash('success', $msg);
         redirect('login.php');
     }
 }
@@ -56,7 +66,7 @@ require __DIR__ . '/partials/header.php';
                 <input id="email" type="email" name="email" required>
             </div>
             <div class="field">
-                <label for="password">Clave (minimo 12)</label>
+                <label for="password">Clave (politica fuerte)</label>
                 <input id="password" type="password" name="password" minlength="12" required>
             </div>
             <div class="field">
@@ -66,6 +76,7 @@ require __DIR__ . '/partials/header.php';
             <div class="toolbar">
                 <button class="btn btn-primary" type="submit">Crear administrador</button>
             </div>
+            <p class="muted">Politica de clave: <?= e(password_policy_requirements_text()) ?></p>
         </form>
     </article>
 </section>

@@ -25,6 +25,17 @@ final class Auth
             redirect('login.php');
         }
 
+        // Hard gate: users with temporary password can only access password-change and logout.
+        $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+        $allowedWhenForced = ['force_password.php', 'logout.php'];
+        if (
+            !empty($user['must_change_password']) &&
+            !in_array($script, $allowedWhenForced, true)
+        ) {
+            flash('error', 'Debes cambiar la contrasena temporal antes de continuar.');
+            redirect('force_password.php');
+        }
+
         return $user;
     }
 
@@ -116,12 +127,14 @@ final class Auth
     private function login(array $user): void
     {
         session_regenerate_id(true);
+        // Keep only the minimum identity/authorization fields in session.
         $_SESSION['user'] = [
             'id' => (int) $user['id'],
             'name' => $user['name'],
             'email' => $user['email'],
             'role' => $user['role'],
             'mfa_enabled' => (int) $user['mfa_enabled'] === 1,
+            'must_change_password' => (int) ($user['must_change_password'] ?? 0) === 1,
         ];
     }
 

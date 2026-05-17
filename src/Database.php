@@ -11,6 +11,7 @@ final class Database
             return self::$pdo;
         }
 
+        // PDO uses the mysql driver for both MySQL and MariaDB.
         $dsn = sprintf(
             'mysql:host=%s;port=%d;dbname=%s;charset=%s',
             $config['host'],

@@ -1,4 +1,4 @@
-# Gestor Economico Hogar (PHP + MySQL)
+# Gestor Economico Hogar (PHP + MariaDB)
 
 Aplicacion web para contabilidad domestica con:
 
@@ -10,13 +10,14 @@ Aplicacion web para contabilidad domestica con:
 - exportacion de reportes a PDF
 - roles (`guest`, `editor`, `admin`)
 - MFA TOTP (Google Authenticator o similar)
+- cambio obligatorio de clave temporal en primer acceso
 - base preparada para integracion bancaria API (PSD2/Open Banking)
 - cifrado AES-256-GCM en campos sensibles
 
 ## 1) Requisitos
 
 - PHP 8.1+ con extensiones `pdo_mysql`, `openssl`, `mbstring`
-- MySQL/MariaDB (phpMyAdmin valido)
+- MariaDB 10.6+ recomendado (phpMyAdmin valido)
 - Servidor web (Apache recomendado)
 
 ## 2) Preparar entorno local
@@ -34,6 +35,12 @@ php -r "echo 'base64:'.base64_encode(random_bytes(32)).PHP_EOL;"
 Si ya tenias la version anterior funcionando, aplica ademas:
 
 - `sql/migration_add_budgets_recurring.sql`
+- `sql/migration_password_policy_and_force_change.sql`
+- `sql/migration_mariadb_compat.sql`
+
+Nota tecnica:
+
+- PDO se conecta a MariaDB usando el driver `pdo_mysql` (DSN `mysql:`), es el comportamiento esperado.
 
 ## 3) Ejecutar en local
 
@@ -52,7 +59,30 @@ En el primer acceso, si no hay usuarios, abre `setup.php` para crear el admin:
 - `editor`: lectura + alta de ingresos/gastos + importacion tipo API + presupuestos + recurrentes
 - `admin`: control total (usuarios, categorias, seguridad)
 
-## 5) Seguridad implementada
+## 5) Politica de contrasenas y primer acceso
+
+- minimo 12 caracteres
+- al menos 1 minuscula
+- al menos 1 mayuscula
+- al menos 1 numero
+- al menos 2 caracteres especiales
+
+Cuando un usuario se crea con clave temporal o un ADMIN le hace reset, en el primer login se le fuerza a cambiar la clave.
+
+El ADMIN puede:
+
+- crear usuarios
+- asignar permisos/roles
+- activar/desactivar usuarios
+- resetear claves temporales de otros usuarios
+
+En `setup.php` se crea automaticamente un usuario de pruebas ADMIN si no existe:
+
+- email: `admin.pruebas@local.test`
+- clave temporal: `AdminPrueba2026$#`
+- obligado a cambiar clave en el primer acceso
+
+## 6) Seguridad implementada
 
 - password hashing con Argon2id
 - MFA TOTP
@@ -63,7 +93,7 @@ En el primer acceso, si no hay usuarios, abre `setup.php` para crear el admin:
 - cabeceras de seguridad (CSP, X-Frame-Options, etc.)
 - cifrado en DB para descripcion/comercio/MFA secret/tokens
 
-## 6) Importacion bancaria actual
+## 7) Importacion bancaria actual
 
 Mientras no tengas credenciales API, usa `Banco/API` para importar JSON manual.
 
@@ -83,7 +113,7 @@ Ejemplo:
 
 `amount < 0` se toma como gasto, `amount > 0` como ingreso.
 
-## 7) Siguientes mejoras recomendadas
+## 8) Siguientes mejoras recomendadas
 
 - flujo OAuth2 real con tu banco
 - reconciliacion bancaria automatica diaria

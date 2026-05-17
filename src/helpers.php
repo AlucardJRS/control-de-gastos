@@ -130,3 +130,36 @@ function audit_log(?int $userId, string $action, array $meta = []): void
         'meta' => json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
     ]);
 }
+
+function password_policy_requirements_text(): string
+{
+    return 'Minimo 12 caracteres, al menos 1 minuscula, 1 mayuscula, 1 numero y 2 caracteres especiales.';
+}
+
+function password_policy_validate(string $password): ?string
+{
+    // Centralized strong-password policy used in: setup, user creation, admin reset and forced change flow.
+    if (strlen($password) < 12) {
+        return 'La clave debe tener minimo 12 caracteres.';
+    }
+
+    if (!preg_match('/[a-z]/', $password)) {
+        return 'La clave debe incluir al menos una letra minuscula.';
+    }
+
+    if (!preg_match('/[A-Z]/', $password)) {
+        return 'La clave debe incluir al menos una letra mayuscula.';
+    }
+
+    if (!preg_match('/\d/', $password)) {
+        return 'La clave debe incluir al menos un numero.';
+    }
+
+    // Any non-alphanumeric character counts as special (e.g. $ % @ # ! ...).
+    $specialCount = preg_match_all('/[^A-Za-z0-9]/', $password);
+    if ($specialCount === false || $specialCount < 2) {
+        return 'La clave debe incluir al menos dos caracteres especiales.';
+    }
+
+    return null;
+}

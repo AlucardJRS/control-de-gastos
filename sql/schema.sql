@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     role ENUM('guest', 'editor', 'admin') NOT NULL DEFAULT 'guest',
     mfa_secret TEXT NULL,
     mfa_enabled TINYINT(1) NOT NULL DEFAULT 0,
+    must_change_password TINYINT(1) NOT NULL DEFAULT 0,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL
@@ -113,7 +114,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     action VARCHAR(140) NOT NULL,
     ip_address VARCHAR(64) NOT NULL,
     user_agent VARCHAR(255) NOT NULL,
-    meta_json JSON NULL,
+    meta_json LONGTEXT NULL,
     created_at DATETIME NOT NULL,
     INDEX idx_audit_action_time (action, created_at),
     CONSTRAINT fk_audit_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL

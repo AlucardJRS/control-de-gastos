@@ -1,3 +1,4 @@
+/* Design tokens: central visual palette and spacing/shadow primitives. */
 :root {
     --bg: #f5f7f4;
     --panel: #ffffff;
@@ -14,10 +15,12 @@
     --radius: 16px;
 }
 
+/* Baseline reset for predictable sizing. */
 * {
     box-sizing: border-box;
 }
 
+/* Global page canvas and ambient gradients. */
 body {
     margin: 0;
     font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
@@ -28,6 +31,7 @@ body {
     min-height: 100vh;
 }
 
+/* Decorative background blobs to avoid a flat visual background. */
 .bg-glow {
     position: fixed;
     width: 360px;
@@ -50,6 +54,7 @@ body {
     right: -80px;
 }
 
+/* Global link behavior. */
 a {
     color: var(--primary);
     text-decoration: none;
@@ -59,6 +64,7 @@ a:hover {
     text-decoration: underline;
 }
 
+/* Sticky top navigation used across authenticated pages. */
 .topbar {
     position: sticky;
     top: 0;
@@ -73,6 +79,7 @@ a:hover {
     padding: 0.8rem 1.2rem;
 }
 
+/* Brand lockup: icon + product name. */
 .brand {
     display: flex;
     align-items: center;
@@ -98,6 +105,7 @@ a:hover {
     font-size: 1rem;
 }
 
+/* Horizontal nav that collapses into toggle on mobile. */
 .nav-links {
     display: flex;
     flex-wrap: wrap;
@@ -118,6 +126,7 @@ a:hover {
     text-decoration: none;
 }
 
+/* Mobile-only menu trigger. */
 .nav-toggle {
     display: none;
     justify-self: end;
@@ -139,6 +148,7 @@ a:hover {
     color: var(--muted);
 }
 
+/* Main content wrapper with subtle entrance animation. */
 .container {
     width: min(1180px, 94vw);
     margin: 1.2rem auto 1.6rem;
@@ -156,6 +166,7 @@ a:hover {
     }
 }
 
+/* Reusable surface component for modules/cards. */
 .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -173,6 +184,7 @@ a:hover {
     font-size: 1.05rem;
 }
 
+/* Utility grids for responsive section composition. */
 .grid {
     display: grid;
     gap: 1rem;
@@ -186,6 +198,7 @@ a:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* KPI cards for financial summaries. */
 .kpi {
     padding: 1rem;
     border-radius: 14px;
@@ -212,6 +225,7 @@ a:hover {
     color: var(--danger);
 }
 
+/* Shared inline form layout for filters and quick actions. */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -227,6 +241,7 @@ form.inline {
     align-items: end;
 }
 
+/* Field group used by forms and admin controls. */
 .field {
     display: flex;
     flex-direction: column;
@@ -239,6 +254,7 @@ form.inline {
     color: var(--muted);
 }
 
+/* Normalize native controls to align with app typography. */
 input,
 select,
 textarea,
@@ -261,6 +277,7 @@ textarea {
     resize: vertical;
 }
 
+/* Button variants for action hierarchy and severity. */
 .btn {
     border: none;
     border-radius: 10px;
@@ -300,6 +317,7 @@ textarea {
     border: 1px solid var(--border);
 }
 
+/* Flash messages for user feedback after actions. */
 .alert {
     border-radius: 12px;
     padding: 0.7rem 0.8rem;
@@ -319,6 +337,7 @@ textarea {
     border: 1px solid #fecaca;
 }
 
+/* Table system used in movements, users, stats and budgets. */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -334,6 +353,7 @@ td {
     font-size: 0.93rem;
 }
 
+/* Keep table headers visible while scrolling long datasets. */
 thead th {
     background: #edf3ef;
     color: #314641;
@@ -345,6 +365,7 @@ tbody tr:hover {
     background: #f7fbf9;
 }
 
+/* Semantic badges for type/state markers. */
 .badge {
     display: inline-flex;
     padding: 0.22rem 0.45rem;
@@ -365,6 +386,7 @@ tbody tr:hover {
     color: #166534;
 }
 
+/* Horizontal bar visualization for simple distribution stats. */
 .stat-bars {
     display: grid;
     gap: 0.75rem;
@@ -397,6 +419,7 @@ tbody tr:hover {
     padding: 1rem;
 }
 
+/* Generic muted and split helpers reused in many pages. */
 .muted {
     color: var(--muted);
 }
@@ -408,6 +431,7 @@ tbody tr:hover {
     gap: 0.8rem;
 }
 
+/* Dedicated wrapper for login/forced-password pages. */
 .login-wrap {
     min-height: 100vh;
     display: grid;
@@ -419,6 +443,7 @@ tbody tr:hover {
     width: min(450px, 92vw);
 }
 
+/* Tablet breakpoint: nav collapses and cards reduce columns. */
 @media (max-width: 960px) {
     .grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -447,6 +472,7 @@ tbody tr:hover {
     }
 }
 
+/* Phone breakpoint: enforce single-column layout for readability. */
 @media (max-width: 640px) {
     .grid-2,
     .grid-3 {
@@ -468,6 +494,7 @@ tbody tr:hover {
     }
 }
 
+/* Print profile: remove chrome/actions and keep content legible. */
 @media print {
     .topbar,
     .footer,

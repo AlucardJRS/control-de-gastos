@@ -35,6 +35,28 @@ if ($encryptionKey === '' || str_contains($encryptionKey, 'REEMPLAZAR_POR_CLAVE_
     exit;
 }
 
+try {
+    // Lightweight safety migration for running old DB snapshots in local environments.
+    // We still keep explicit SQL migration files as the canonical upgrade path.
+    $checkStmt = db()->query(
+        "SELECT COUNT(*) AS total
+         FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = 'users'
+           AND COLUMN_NAME = 'must_change_password'"
+    );
+    $mustChangeColumnExists = (int) $checkStmt->fetchColumn() > 0;
+    if (!$mustChangeColumnExists) {
+        db()->exec(
+            "ALTER TABLE users
+             ADD COLUMN must_change_password TINYINT(1) NOT NULL DEFAULT 0
+             AFTER mfa_enabled"
+        );
+    }
+} catch (Throwable $exception) {
+    // Ignore bootstrap migration issues; explicit SQL migrations remain available.
+}
+
 $debug = (bool) app_config('app.debug', false);
 ini_set('display_errors', $debug ? '1' : '0');
 ini_set('log_errors', '1');
